@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; min-width: 320px; height: 100%; margin: 0; }
+button { font: inherit; }
+.world { width: 100%; height: 100%; overflow: hidden; background: #15192a; }
+.room {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: url('https://raw.githubusercontent.com/Iris-name/memories/main/assets/room.jpg') center / cover no-repeat;
+}
+.window-glow { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 100px rgba(255, 190, 72, .12); }
+.player {
+  position: absolute; z-index: 4; width: clamp(110px, 12vw, 210px); height: auto;
+  object-fit: contain; filter: drop-shadow(0 12px 8px rgba(91, 58, 20, .20));
+  transition: transform 90ms ease-out; user-select: none;
+}
+.room-map {
+  position: absolute; z-index: 3; right: 23.5%; top: 32%; width: 9%; height: 18%;
+  display: grid; place-items: center; cursor: pointer; color: #7a5a22;
+  transform: rotate(-1deg); border: 1px solid transparent;
+}
+.room-map span { opacity: 0; background: rgba(255,255,255,.86); padding: 5px 8px; border-radius: 999px; font-size: 12px; }
+.room-map:hover span, .room-map:focus span { opacity: 1; }
+.interact {
+  position: absolute; z-index: 8; left: 50%; top: 53%; transform: translateX(-50%);
+  border: 0; border-radius: 999px; padding: 10px 16px; background: rgba(34, 30, 24, .88); color: white;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18); cursor: pointer;
+}
+.toast { position: absolute; z-index: 20; top: 24px; left: 50%; transform: translateX(-50%); background: rgba(62,48,29,.88); color: white; padding: 9px 14px; border-radius: 999px; }
+.controls { display: none; position: absolute; z-index: 10; left: 20px; bottom: 20px; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); }
+.controls button { border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: rgba(48,39,27,.62); color: white; }
+.controls button:nth-child(1) { grid-column: 1; grid-row: 2; }
+.controls button:nth-child(2) { grid-column: 2; grid-row: 1; }
+.controls button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.controls button:nth-child(4) { grid-column: 3; grid-row: 2; }
+.map-overlay {
+  position: fixed; z-index: 30; inset: 0; display: grid; place-items: center;
+  background: rgba(25, 27, 37, .62); backdrop-filter: blur(10px); padding: 28px;
+}
+.map-shell { position: relative; width: min(92vw, 1100px); max-height: 78vh; aspect-ratio: 20 / 13; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.38); }
+.china-map { display: block; width: 100%; height: 100%; object-fit: contain; }
+.close { position: fixed; z-index: 40; right: 22px; top: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: white; color: #3d3528; font-size: 28px; cursor: pointer; }
+.map-pin { position: absolute; width: 24px; height: 24px; transform: translate(-50%, -50%); border: 0; background: transparent; cursor: pointer; }
+.pin-dot { display: block; width: 16px; height: 16px; margin: 4px; border: 3px solid white; border-radius: 50%; background: #ef6b55; box-shadow: 0 3px 10px rgba(0,0,0,.32); }
+.map-pin:hover .pin-dot, .map-pin:focus .pin-dot { transform: scale(1.35); background: #f4ad3d; }
+.pin-label { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); white-space: nowrap; border-radius: 6px; padding: 3px 6px; background: rgba(54,46,34,.82); color: white; font-size: 11px; opacity: 0; }
+.map-pin:hover .pin-label, .map-pin:focus .pin-label { opacity: 1; }
+.place-card { position: absolute; z-index: 36; left: 50%; bottom: 22px; width: min(680px, calc(100vw - 40px)); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 18px; border-radius: 16px; background: rgba(255,253,246,.96); color: #554631; box-shadow: 0 20px 50px rgba(0,0,0,.28); }
+.place-card h2, .place-card p { margin: 3px 0; }
+.place-card button { flex: 0 0 auto; border: 0; border-radius: 999px; padding: 11px 16px; background: #dcae57; color: white; cursor: pointer; }
+@media (max-width: 800px), (pointer: coarse) { .controls { display: grid; } .room-map { right: 18%; width: 15%; } .player { width: clamp(95px, 24vw, 160px); } }
+@media (max-width: 600px) { .map-overlay { padding: 8px; } .map-shell { width: 98vw; } .place-card { bottom: 8px; } }
